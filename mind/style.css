@@ -224,6 +224,15 @@ b, strong, .tile__title, .reveal__title { font-weight: 600; }
 }
 
 /* ——— подвал ——— */
+/* язык — в шапке справа, на обоих экранах */
+.lang { color: var(--ink); text-decoration: none; padding: 4px 0; }
+.lang:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* случайный термин и «что если» слева, язык справа */
+.cat-bar.cat-top { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 24px; }
+
+/* пока каталог собирается, список понятий из файла страницы не виден; без скрипта — остаётся */
+.js .grid:not([data-ready]) { visibility: hidden; }
+
 .foot { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 16px; row-gap: 28px; margin-top: 200px; }
 .foot p { margin: 0; }
 .foot__col { grid-column: 1 / -1; display: grid; gap: 2px; align-content: start; }

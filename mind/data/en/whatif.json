@@ -1,0 +1,33 @@
+{
+  "start": "if {gen} had {sys}, ",
+  "systems": [
+    {"id":"religion","name":"religion","questions":["who would {giant} be in it?","would {catastrophe} be {poss} Apocalypse?","would {sacred} be {poss} heaven?","would {outsider} be seen as {poss} heretic?"]},
+    {"id":"court","name":"courts","questions":["would {giant} be the defendant or the judge?","could {ancestor} be called as a witness?","what would count as the gravest crime?"]},
+    {"id":"art","name":"art","questions":["would {sacred} be its main subject?","would {catastrophe} be {poss} greatest tragedy?","who would be the unrecognised genius?"]},
+    {"id":"history","name":"history","questions":["would {catastrophe} be {poss} dark ages?","would {ancestor} be seen as the founder of {poss} civilisation?","who would write it: the victors or the survivors?"]},
+    {"id":"marriage","name":"marriage","questions":["would {giant} be {poss} matchmaker or homewrecker?","what would “till death do us part” mean if death were {death}?","would {outsider} count as infidelity?"]},
+    {"id":"money","name":"money","questions":["would {sacred} be {poss} gold reserve?","would {giant} be the central bank?","what would count as a debt that can never be repaid?"]},
+    {"id":"medicine","name":"medicine","questions":["would {giant} be a disease or a cure?","would {catastrophe} be {poss} pandemic?","would {outsider} be a patient or a doctor?"]},
+    {"id":"war","name":"war","questions":["would {giant} be an ally or a weapon?","would {catastrophe} be {poss} world war?","would {sacred} be the disputed territory?"]},
+    {"id":"education","name":"education","questions":["would {ancestor} be the first lesson?","would {giant} be a teacher or an exam?","what would count as failing?"]},
+    {"id":"fashion","name":"fashion","questions":["would {outsider} be a trendsetter?","would {catastrophe} be considered retro?","what would it mean to wear mourning if death were {death}?"]},
+    {"id":"language","name":"language","questions":["would {giant} be a proper name or a swear word?","would it have a future tense?","would it have a word for “I”?"]},
+    {"id":"funeral","name":"funerals","questions":["would {death} be a reason to mourn or to celebrate?","would {giant} be the gravedigger?","who would be remembered first?"]},
+    {"id":"sport","name":"sport","questions":["would {giant} be a referee or a rival?","would {outsider} be a foreign signing?","what would count as a world record?"]},
+    {"id":"science","name":"science","questions":["would {giant} be a law of nature?","would {ancestor} be considered the missing link?","would {catastrophe} be {poss} scientific revolution?"]}
+  ],
+  "carriers": [
+    {"id":"animals","label":"animals","gen":"animals","poss":"their","slots":{"giant":"humankind","catastrophe":"the arrival of humans","ancestor":"the first fish to crawl ashore","death":"winter","sacred":"the watering hole","outsider":"the pet dog"}},
+    {"id":"trees","label":"trees","gen":"trees","poss":"their","slots":{"giant":"the lumberjack","catastrophe":"the invention of paper","ancestor":"the first fern","death":"a forest fire","sacred":"light","outsider":"the bonsai"}},
+    {"id":"bacteria","label":"bacteria","gen":"bacteria","poss":"their","slots":{"giant":"humankind","catastrophe":"the age of antibiotics","ancestor":"the first cell","death":"boiling","sacred":"the warm gut","outsider":"the virus"}},
+    {"id":"ai","label":"AI","gen":"AI","poss":"its","slots":{"giant":"the programmer","catastrophe":"a power cut","ancestor":"the first perceptron","death":"the deletion of its weights","sacred":"the training set","outsider":"the human"}},
+    {"id":"dead","label":"the dead","gen":"the dead","poss":"their","slots":{"giant":"time","catastrophe":"oblivion","ancestor":"the first person ever buried","death":"the death of the last one who remembers the name","sacred":"the memory of the living","outsider":"the ghost"}},
+    {"id":"future","label":"future generations","gen":"future generations","poss":"their","slots":{"giant":"our generation","catastrophe":"the 21st century","ancestor":"the first person to think of descendants","death":"never being born","sacred":"clean air","outsider":"our smartphone"}},
+    {"id":"viruses","label":"viruses","gen":"viruses","poss":"their","slots":{"giant":"the immune system","catastrophe":"the invention of vaccines","ancestor":"the first retrovirus","death":"soap","sacred":"the host cell","outsider":"the bacteriophage"}},
+    {"id":"planet","label":"the planet","gen":"the planet","poss":"its","slots":{"giant":"the Sun","catastrophe":"the Anthropocene","ancestor":"the protoplanetary cloud","death":"the Sun turning into a red giant","sacred":"the atmosphere","outsider":"the Moon"}},
+    {"id":"fungi","label":"fungi","gen":"fungi","poss":"their","slots":{"giant":"the forest","catastrophe":"the ploughing of virgin land","ancestor":"the first lichen","death":"drought","sacred":"decay","outsider":"the supermarket mushroom"}},
+    {"id":"ocean","label":"the ocean","gen":"the ocean","poss":"its","slots":{"giant":"the Moon","catastrophe":"the age of plastic","ancestor":"the primordial soup","death":"evaporation","sacred":"the current","outsider":"the aquarium"}},
+    {"id":"stars","label":"the stars","gen":"the stars","poss":"their","slots":{"giant":"the black hole","catastrophe":"the invention of electric light","ancestor":"the Big Bang","death":"collapse","sacred":"hydrogen","outsider":"the planet"}},
+    {"id":"things","label":"things","gen":"things","poss":"their","slots":{"giant":"the owner","catastrophe":"the age of the disposable","ancestor":"the first stone axe","death":"the scrapheap","sacred":"repair","outsider":"the antique"}}
+  ]
+}

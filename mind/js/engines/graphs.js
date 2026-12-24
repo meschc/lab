@@ -300,7 +300,7 @@ const MODES = {
   // платёжная матрица 2×2 и динамика лучших ответов до равновесия
   matrix: {
     create(p, rng) {
-      const m = { rows: p.rows || ['молчать', 'предать'], cols: p.cols || p.rows || ['молчать', 'предать'], pay: p.pay || [[[3, 3], [0, 5]], [[5, 0], [1, 1]]] };
+      const m = { rows: p.rows || ['C', 'D'], cols: p.cols || p.rows || ['C', 'D'], pay: p.pay || [[[3, 3], [0, 5]], [[5, 0], [1, 1]]] };
       return { ...m, rng, cell: [Math.floor(rng() * 2), Math.floor(rng() * 2)], prev: null, turn: 0, acc: 0, hold: 0, t: 0 };
     },
     isNash(s, [i, j]) {
@@ -858,7 +858,7 @@ const MODES = {
   braess: {
     create(p, rng) {
       // прогрев: дороги уже заполнены машинами
-      const s = { rng, t: 0, cars: [], spawn: 0, n: 0 };
+      const s = { rng, t: 0, cars: [], spawn: 0, n: 0, times: p.times || ['80', '65'] };
       for (let k = 0; k < 150; k++) MODES.braess.step(s, 1 / 30);
       return s;
     },
@@ -918,7 +918,7 @@ const MODES = {
         rings(ctx, x, y, rN, k === 'S' || k === 'E' ? 2 : 1, 0.01);
       }
       ctx.fillStyle = ctx.strokeStyle;
-      text(ctx, this.isOpen(s.t) ? '80 мин' : '65 мин', 0.5, 0.89, 0.032, { family: FONTS.text });
+      text(ctx, s.times[this.isOpen(s.t) ? 0 : 1], 0.5, 0.89, 0.032, { family: FONTS.text });
     },
   },
 

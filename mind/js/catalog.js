@@ -1,5 +1,5 @@
 // Главный экран-каталог: швейцарская сетка живых схем и теорий
-import { TERMS, AREAS } from './data/terms.js';
+import { UI, TERMS, AREAS, termPath } from './i18n.js';
 import { createVisual, drawVisual } from './engines/index.js';
 import { hashStr } from './core/rng.js';
 import { FEATURES } from './config.js';
@@ -81,8 +81,8 @@ const STORE_KEY = 'mind.catalog.view';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = (i) => String(i + 1).padStart(2, '0');
 
-// для поиска: регистр, «ё», неразрывные пробелы и мягкие переносы не важны
-const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/\u00ad/g, '').replace(/\u00a0/g, ' ');
+// для поиска: регистр, «ё», знаки над латиницей, неразрывные пробелы и мягкие переносы не важны
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/’/g, "'").replace(/\u00ad/g, '').replace(/\u00a0/g, ' ');
 
 function readView() {
   try { return localStorage.getItem(STORE_KEY) === 'text' ? 'text' : 'anim'; } catch { return 'anim'; }
@@ -110,16 +110,17 @@ export function initCatalog({ root, colors, reducedMotion, onOpen, onGo }) {
   /* ——— плитки ——— */
 
   // термины идут в разнобой — при каждом заходе в новом порядке; номер закреплён за термином (место в базе)
+  grid.replaceChildren(); // в файле страницы лежит простой список — для поисковиков и на случай, если скрипт не загрузился
   shuffled(TERMS).forEach((t) => {
     const i = TERMS.indexOf(t);
     const a = document.createElement('a');
     a.className = 'tile';
-    a.href = `#t/${t.id}`;
+    a.href = termPath(t.id);
     a.dataset.id = t.id;
     a.innerHTML = `
       <div class="tile__vis"><canvas></canvas></div>
       <div class="tile__body">
-        <h3 class="tile__title"><span class="tile__num" aria-hidden="true">${num(i)}</span>${esc(t.title)}</h3>
+        <h2 class="tile__title"><span class="tile__num" aria-hidden="true">${num(i)}</span>${esc(t.title)}</h2>
         ${FEATURES.theories ? `<p class="tile__thesis">${esc(t.theories[0])}</p>` : ''}
       </div>`;
     const canvas = a.querySelector('canvas');
@@ -162,7 +163,8 @@ export function initCatalog({ root, colors, reducedMotion, onOpen, onGo }) {
     if (!animate || !document.startViewTransition || reducedMotion) { apply(); return; }
     tiles.forEach((tile) => { if (!tile.el.hidden) tile.el.style.viewTransitionName = `tile-${tile.t.id}`; });
     const vt = document.startViewTransition(apply);
-    vt.finished.finally(() => tiles.forEach((tile) => { tile.el.style.viewTransitionName = ''; }));
+    vt.ready.catch(() => {});
+    vt.finished.catch(() => {}).finally(() => tiles.forEach((tile) => { tile.el.style.viewTransitionName = ''; }));
   }
 
   /* ——— визуал: создаётся лениво, рисуются только видимые плитки ——— */
@@ -245,7 +247,7 @@ export function initCatalog({ root, colors, reducedMotion, onOpen, onGo }) {
       for (const b of root.querySelectorAll('[data-view]')) {
         const on = b.dataset.view === v;
         b.classList.toggle('is-on', on);
-        b.setAttribute('aria-selected', String(on));
+        b.setAttribute('aria-pressed', String(on));
       }
       layout();
       if (v === 'anim') tiles.forEach((tile) => { if (tile.visible) { ensureVisual(tile); fit(tile); paint(tile); } });
@@ -253,7 +255,7 @@ export function initCatalog({ root, colors, reducedMotion, onOpen, onGo }) {
   }
 
   function buildFilter() {
-    const items = [{ id: null, label: 'все', n: TERMS.length }, ...AREAS.map((a) => ({ id: a, label: a, n: TERMS.filter((t) => t.area === a).length }))];
+    const items = [{ id: null, label: UI.allShort, n: TERMS.length }, ...AREAS.map((a) => ({ id: a, label: UI.areas[a], n: TERMS.filter((t) => t.area === a).length }))];
     filterBox.innerHTML = '';
     for (const it of items) {
       const b = document.createElement('button');
@@ -268,7 +270,11 @@ export function initCatalog({ root, colors, reducedMotion, onOpen, onGo }) {
   function setArea(a, animate = true) {
     morph(() => {
       area = a;
-      for (const b of filterBox.children) b.classList.toggle('is-on', (b.dataset.area || null) === area);
+      for (const b of filterBox.children) {
+        const on = (b.dataset.area || null) === area;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
       layout();
     }, animate);
   }
@@ -310,6 +316,7 @@ export function initCatalog({ root, colors, reducedMotion, onOpen, onGo }) {
     show() {
       root.hidden = false;
       // каскадное появление плиток — только при первом показе
+      grid.dataset.ready = '';
       if (!root.dataset.shown) {
         root.dataset.shown = '1';
         root.classList.add('is-intro');

@@ -118,7 +118,7 @@ const MODES = {
 
   // буква с построечными линиями
   monogram: {
-    create(p) { return { ch: p.char || 'Я', t: 0 }; },
+    create(p) { return { ch: p.char || 'I', t: 0 }; },
     draw(ctx, s) {
       const a = s.t * 0.15;
       circle(ctx, 0.5, 0.5, 0.44);
