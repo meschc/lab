@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://create.kirmesch.ru/sitemap.xml

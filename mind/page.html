@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="{{ui.lang}}" data-v="{{v}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="ru" href="{{urlRu}}">
+<link rel="alternate" hreflang="en" href="{{urlEn}}">
+<link rel="alternate" hreflang="x-default" href="{{urlEn}}">
+<link rel="icon" href="/mind/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/mind/apple-touch-icon.png">
+<meta property="og:type" content="{{ogType}}">
+<meta property="og:site_name" content="{{ui.name}}">
+<meta property="og:locale" content="{{ui.locale}}">
+<meta property="og:title" content="{{ogTitle}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{imageAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{ld}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{{importmap}}</script>
+<link rel="preload" href="/mind/fonts/MinipaxLining-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/mind/fonts/MinipaxLining-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mind/style.css?v={{v}}">
+{{preload}}
+</head>
+<body>
+<div class="catalog" id="catalog"{{catalogHidden}}>
+  <header class="cat-head">
+    <div class="wordmark">
+      <button class="search-btn" id="searchBtn" aria-label="{{ui.search}}" title="{{ui.search}}" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.6 3.6"/></svg>
+      </button>
+      <{{catTag}} class="wordmark__name"><button class="wordmark__word" id="searchWord" title="{{ui.search}}">{{ui.name}}</button></{{catTag}}>
+      <input class="search" id="search" type="search" placeholder="{{ui.search}}" aria-label="{{ui.searchTerms}}" autocomplete="off" spellcheck="false" hidden>
+    </div>
+    <p class="cat-lede">{{ui.lede}}</p>
+    <div class="cat-bar cat-top">
+      <nav class="cat-go" aria-label="{{ui.generator}}">
+        <button class="cat-go__btn" data-go="term">{{ui.randomTerm}}</button>
+        <button class="cat-go__btn" data-go="theory">{{ui.theory}}</button>
+        <button class="cat-go__btn" data-go="whatif">{{ui.whatif}}</button>
+      </nav>
+      <a class="lang" href="{{otherHome}}" hreflang="{{ui.switchLang}}" lang="{{ui.switchLang}}" title="{{ui.switchTitle}}">{{ui.switchLabel}}</a>
+    </div>
+    <div class="cat-filters">
+      <div class="filter" id="filter" role="group" aria-label="{{ui.area}}"></div>
+      <div class="views" role="group" aria-label="{{ui.view}}">
+        <button class="seg__btn view-btn is-on" data-view="anim" aria-pressed="true" aria-label="{{ui.viewAnim}}" title="{{ui.viewAnim}}">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/></svg>
+        </button>
+        <button class="seg__btn view-btn" data-view="text" aria-pressed="false" aria-label="{{ui.viewText}}" title="{{ui.viewText}}">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="grid-wrap"><div class="grid" id="grid">{{list}}</div><p class="grid-empty" id="gridEmpty" hidden>{{ui.nothing}}</p></main>
+  <footer class="foot">
+    <div class="foot__col foot__who">
+      <p>{{ui.madeBy}} <a href="{{ui.authorUrl}}" target="_blank" rel="noopener">{{ui.author}}</a></p>
+    </div>
+    <div class="foot__col foot__links">
+      <p><a href="https://github.com/meschc/lab/tree/main/mind" target="_blank" rel="noopener">{{ui.source}}</a></p>
+      <p>{{ui.fonts}} <a href="https://velvetyne.fr/fonts/minipax/" target="_blank" rel="noopener">Minipax</a> (Velvetyne) {{ui.and}} <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> (Vercel), {{ui.licence}}</p>
+      <p>{{ui.sources}}</p>
+    </div>
+    <div class="foot__col foot__ver">
+      <p>{{ui.version}}</p>
+      <details class="foot__log">
+        <summary>{{ui.news}}</summary>
+        <ul>{{log}}</ul>
+      </details>
+    </div>
+  </footer>
+</div>
+
+<main class="app" id="gen"{{genHidden}}>
+  <header class="top">
+    <a class="brand" href="{{ui.home}}" id="homeLink" title="{{ui.toCatalog}}">{{ui.name}}</a>
+    <nav class="seg" aria-label="{{ui.branch}}">
+      <button class="seg__btn is-on" data-branch="term" aria-pressed="true">{{ui.term}}</button>
+      <button class="seg__btn" data-branch="theory" aria-pressed="false">{{ui.theory}}</button>
+      <button class="seg__btn" data-branch="whatif" aria-pressed="false">{{ui.whatif}}</button>
+      <a class="lang" id="langLink" href="{{otherUrl}}" hreflang="{{ui.switchLang}}" lang="{{ui.switchLang}}" title="{{ui.switchTitle}}">{{ui.switchLabel}}</a>
+    </nav>
+  </header>
+
+  <section class="controls" id="controls">
+    <div class="chips" id="areas" role="group" aria-label="{{ui.area}}"></div>
+    <div class="axes" id="axes" hidden></div>
+  </section>
+
+  <section class="riddle" aria-live="polite">
+    <p class="eyebrow" id="eyebrow"></p>
+    <div class="riddle__row">
+      <span class="riddle__num" id="termNum" aria-hidden="true">{{num}}</span>
+      <h1 class="headline" id="headline">{{headline}}</h1>
+      <button class="btn btn--icon" id="cardBtn" title="{{ui.card}}" aria-label="{{ui.card}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="stage">
+    <canvas id="stage" aria-label="{{ui.visual}}" role="img"></canvas>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn--ink" id="nextBtn">{{ui.more}}</button>
+    <button class="btn" id="backBtn">{{ui.back}}</button>
+    <div class="links" id="links"></div>
+  </div>
+
+  <section class="reveal{{revealClass}}" id="reveal" aria-labelledby="revealTitle">
+    <h2 class="reveal__title" id="revealTitle">{{headline}}</h2>
+    <p class="reveal__text" id="revealText">{{ref}}</p>
+    <p class="reveal__more" id="revealMore"></p>
+  </section>
+
+</main>
+<noscript><p style="padding:24px 20px">{{ui.noscript}}</p></noscript>
+<script type="module">import('/mind/js/app.js').catch((e) => { console.error(e); document.documentElement.classList.remove('js'); });</script>
+</body>
+</html>
