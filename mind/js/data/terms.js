@@ -1,6 +1,6 @@
 // Курируемая библиотека терминов.
 // g — род названия (m/f/n/pl) для согласования в «Что если»; engine + params — визуализация;
-// ref — справка (скрыта до «Раскрыть»); theories — авторские тезисы для ветки «Теория».
+// ref — справка; theories — авторские тезисы для ветки «Теория».
 import { typo } from '../core/typo.js';
 import CURVES from './more/curves.js';
 import FRACTALS from './more/fractals.js';

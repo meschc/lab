@@ -72,7 +72,7 @@
           <li>каталог из ста двадцати четырёх понятий с живыми схемами</li>
           <li>справки с реальными применениями и ссылками на Википедию</li>
           <li>поиск по названиям</li>
-          <li>справка шторкой на телефоне, «назад» к прошлому термину</li>
+          <li>«назад» к прошлому термину</li>
           <li>вопросы «что если» и карточка 9:16 для рилсов</li>
         </ul>
       </details>
@@ -108,25 +108,21 @@
     </div>
   </section>
 
-  <section class="reveal" id="reveal" aria-labelledby="revealTitle">
-    <div class="reveal__head">
-      <h2 class="reveal__title" id="revealTitle"></h2>
-      <button class="btn reveal__close" id="revealClose">закрыть</button>
-    </div>
-    <p class="reveal__text" id="revealText"></p>
-    <p class="reveal__more" id="revealMore"></p>
-  </section>
-
   <div class="stage">
     <canvas id="stage" aria-label="Визуализация" role="img"></canvas>
   </div>
 
   <div class="actions">
     <button class="btn btn--ink" id="nextBtn">ещё</button>
-    <button class="btn" id="revealBtn" aria-expanded="false" aria-controls="reveal">раскрыть</button>
     <button class="btn" id="backBtn">назад</button>
     <div class="links" id="links"></div>
   </div>
+
+  <section class="reveal" id="reveal" aria-labelledby="revealTitle">
+    <h2 class="reveal__title" id="revealTitle"></h2>
+    <p class="reveal__text" id="revealText"></p>
+    <p class="reveal__more" id="revealMore"></p>
+  </section>
 
 </main>
 <noscript><p style="padding:24px 20px">«Мысль» рисует схемы на JavaScript — включите его в браузере.</p></noscript>

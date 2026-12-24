@@ -40,7 +40,6 @@ const state = {
     car: { id: rand(CARRIERS).id, lock: false },
     tpl: 0,
   },
-  revealed: false,
   recent: [],
   visual: null,
   visualKey: '',
@@ -160,7 +159,6 @@ function buildAreas() {
       state.area = c.id;
       if (state.branch === 'theory') state.theory = { term: pickTerm(), idx: 0 };
       else state.term = pickTerm();
-      state.revealed = false;
       render(true);
     });
     box.append(b);
@@ -180,7 +178,6 @@ function buildAxes() {
     for (const x of ax.list) sel.append(new Option(ax.name(x), x.id));
     sel.addEventListener('change', () => {
       Object.assign(state.wf[ax.key], { id: sel.value, lock: true });
-      state.revealed = false;
       render(true);
     });
     row.innerHTML = `<span class="axis__label">${ax.label}</span>`;
@@ -198,7 +195,6 @@ function buildAxes() {
     mk('shuffle', 'перемешать', ICONS.shuffle).addEventListener('click', () => {
       const a = state.wf[ax.key];
       a.id = rand(ax.list.filter((x) => x.id !== a.id)).id;
-      state.revealed = false;
       render(true);
     });
     mk('lock', 'зафиксировать', ICONS.lock).addEventListener('click', () => {
@@ -242,18 +238,8 @@ function renderLinks(v) {
 const searchLinks = (queries) => queries.map((q) =>
   `<a href="https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(plain(q))}" target="_blank" rel="noopener">${typo('википедия:')} ${q}</a>`).join('');
 
-// на телефоне справка — шторка снизу; закрытая остаётся в DOM, чтобы уехать вниз плавно
-const sheetMode = matchMedia('(max-width: 959px)');
-
 function renderReveal(v) {
-  const box = $('#reveal');
-  const btn = $('#revealBtn');
-  box.classList.toggle('is-open', state.revealed);
-  box.inert = !state.revealed;
-  btn.setAttribute('aria-expanded', String(state.revealed));
-  btn.textContent = state.revealed ? 'спрятать' : 'раскрыть';
-  if (!state.revealed) return;
-  box.classList.toggle('reveal--term', !!v.ref); // на ПК название термина и так над текстом
+  $('#reveal').classList.toggle('reveal--term', !!v.ref); // название термина уже стоит заголовком
   if (v.ref) {
     $('#revealTitle').textContent = v.ref.title;
     $('#revealText').textContent = lc(v.ref.ref);
@@ -378,7 +364,6 @@ function enterCatalog() {
 
 function route() {
   if (readHash()) {
-    state.revealed = false;
     if (state.screen !== 'gen') enterGen();
     else render();
   } else if (state.screen !== 'catalog') enterCatalog();
@@ -391,13 +376,11 @@ function openGen(push) {
 function go(branch, mutate) {
   state.branch = branch;
   mutate?.();
-  state.revealed = false;
   render();
   window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
 function next() {
-  state.revealed = false;
   if (state.branch === 'term') state.term = pickTerm();
   else if (state.branch === 'theory') {
     const id = pickTerm();
@@ -416,12 +399,6 @@ function back() {
   else toCatalog();
 }
 
-function setRevealed(on) {
-  if (state.revealed === on) return;
-  state.revealed = on;
-  renderReveal(state.view);
-}
-
 function toast(msg) {
   const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
   document.body.append(t);
@@ -438,7 +415,6 @@ const catalog = initCatalog({
   colors: COLORS,
   reducedMotion,
   onOpen({ id, mode, fromEl }) {
-    state.revealed = false;
     state.area = catalog.getArea(); // «ещё» остаётся в области, выбранной в каталоге
     if (mode === 'theory') { state.branch = 'theory'; state.theory = { term: id, idx: 0 }; }
     else { state.branch = 'term'; state.term = id; }
@@ -447,7 +423,6 @@ const catalog = initCatalog({
     enterGen(fromEl);
   },
   onGo(branch) {
-    state.revealed = false;
     state.area = catalog.getArea();
     state.branch = branch;
     if (branch === 'term') state.term = pickTerm();
@@ -473,33 +448,7 @@ document.querySelectorAll('.seg__btn[data-branch]').forEach((b) => b.addEventLis
   });
 }));
 $('#nextBtn').addEventListener('click', next);
-$('#revealBtn').addEventListener('click', () => setRevealed(!state.revealed));
-$('#revealClose').addEventListener('click', () => setRevealed(false));
 $('#backBtn').addEventListener('click', back);
-// шторка: тап мимо неё или смахивание вниз закрывает
-document.addEventListener('click', (e) => {
-  if (state.revealed && sheetMode.matches && !e.target.closest('#reveal, #revealBtn')) setRevealed(false);
-});
-{
-  const sheet = $('#reveal');
-  let y0 = null, dy = 0;
-  sheet.addEventListener('touchstart', (e) => {
-    y0 = sheetMode.matches && sheet.scrollTop <= 0 ? e.touches[0].clientY : null;
-    dy = 0;
-  }, { passive: true });
-  sheet.addEventListener('touchmove', (e) => {
-    if (y0 == null) return;
-    dy = Math.max(0, e.touches[0].clientY - y0);
-    sheet.style.transition = 'none';
-    sheet.style.transform = `translateY(${dy}px)`;
-  }, { passive: true });
-  sheet.addEventListener('touchend', () => {
-    if (y0 == null) return;
-    sheet.style.transition = sheet.style.transform = '';
-    if (dy > 80) setRevealed(false);
-    y0 = null;
-  });
-}
 $('#cardBtn').addEventListener('click', async () => {
   const btn = $('#cardBtn');
   btn.disabled = true;
@@ -516,10 +465,8 @@ $('#cardBtn').addEventListener('click', async () => {
 });
 document.addEventListener('keydown', (e) => {
   if (state.screen !== 'gen' || e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape') { setRevealed(false); return; }
   if (e.target !== document.body) return;
   if (e.code === 'Space') { e.preventDefault(); next(); }
-  if (e.key === 'r' || e.key === 'к') setRevealed(!state.revealed);
 });
 window.addEventListener('popstate', route);
 $('#homeLink').addEventListener('click', (e) => {
