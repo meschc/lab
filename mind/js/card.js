@@ -44,12 +44,12 @@ export async function renderCard({ title, area, visual, colors }) {
   return cv;
 }
 
-const slug = (s) => s.replace(/[«»„“"?!.,:;—–]/g, '').trim().replace(/\s+/g, '-').slice(0, 48).toLowerCase();
+const slug = (s) => s.replace(/[«»„“”’"?!.,:;—–]/g, '').trim().replace(/\s+/g, '-').slice(0, 48).toLowerCase();
 
 export async function exportCard(opts) {
   const cv = await renderCard(opts);
   const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
-  const name = `mysl-${slug(opts.title) || 'card'}.png`;
+  const name = `${opts.name}-${slug(opts.title) || 'card'}.png`;
   const file = new File([blob], name, { type: 'image/png' });
   const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   if (mobile && navigator.canShare?.({ files: [file] })) {

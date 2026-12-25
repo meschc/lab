@@ -1,10 +1,9 @@
 // «Мысль»: три ветки — термин, теория, «что если»
-import { TERMS, AREAS, termById, lc } from './data/terms.js';
-import { SYSTEMS, CARRIERS, buildQuestion, templateCount } from './data/whatif.js';
+import { UI, HOME, TERMS, AREAS, SYSTEMS, CARRIERS, buildQuestion, termById, termPath, pathId, otherLang, typo, lc } from './i18n.js';
 import { createVisual, drawVisual } from './engines/index.js';
 import { hashStr } from './core/rng.js';
 import { FONTS } from './core/draw.js';
-import { typo, typoDom, plain } from './core/typo.js';
+import { plain } from './core/typo.js';
 import { FEATURES } from './config.js';
 import { exportCard } from './card.js';
 import { initCatalog } from './catalog.js';
@@ -26,8 +25,8 @@ const sysById = (id) => SYSTEMS.find((s) => s.id === id);
 const carById = (id) => CARRIERS.find((c) => c.id === id);
 
 const AXES = [
-  { key: 'sys', label: 'система', list: SYSTEMS, byId: sysById, name: (s) => s.nom },
-  { key: 'car', label: 'носитель', list: CARRIERS, byId: carById, name: (c) => c.label },
+  { key: 'sys', label: UI.system, list: SYSTEMS, byId: sysById, name: (s) => s.name },
+  { key: 'car', label: UI.carrier, list: CARRIERS, byId: carById, name: (c) => c.label },
 ];
 
 const state = {
@@ -40,7 +39,6 @@ const state = {
     car: { id: rand(CARRIERS).id, lock: false },
     tpl: 0,
   },
-  revealed: false,
   recent: [],
   visual: null,
   visualKey: '',
@@ -73,7 +71,7 @@ function currentView() {
   if (state.branch === 'term') {
     const t = termById(state.term);
     return {
-      eyebrow: '', headline: t.title, card: t.title, cardArea: t.area,
+      eyebrow: '', headline: t.title, card: t.title, cardArea: UI.areas[t.area],
       engine: t.engine, params: t.params, seed: hashStr(t.id), ref: t,
     };
   }
@@ -81,15 +79,15 @@ function currentView() {
     const t = termById(state.theory.term);
     const idx = state.theory.idx % t.theories.length;
     return {
-      eyebrow: '', headline: t.theories[idx], card: t.title, cardArea: t.area,
+      eyebrow: '', headline: t.theories[idx], card: t.title, cardArea: UI.areas[t.area],
       engine: t.engine, params: t.params, seed: hashStr(t.id), ref: t,
     };
   }
   const sys = sysById(state.wf.sys.id), car = carById(state.wf.car.id);
   const q = buildQuestion(sys, car, state.wf.tpl);
-  const axes = `${sys.nom} × ${car.label}`;
+  const axes = `${sys.name} × ${car.label}`;
   return {
-    eyebrow: '', headline: q, card: q, cardArea: `что если · ${axes}`,
+    eyebrow: '', headline: q, card: q, cardArea: `${UI.whatif.replace('…', '')} · ${axes}`,
     ref: null, wf: { sys, car },
     engine: 'symbol', params: { mode: 'auto' }, seed: hashStr(`${sys.id}·${car.id}`),
   };
@@ -149,7 +147,7 @@ const ICONS = {
 
 function buildAreas() {
   const box = $('#areas');
-  const chips = [{ id: null, label: 'все области' }, ...AREAS.map((a) => ({ id: a, label: a }))];
+  const chips = [{ id: null, label: UI.allAreas }, ...AREAS.map((a) => ({ id: a, label: UI.areas[a] }))];
   box.innerHTML = '';
   for (const c of chips) {
     const b = document.createElement('button');
@@ -160,7 +158,6 @@ function buildAreas() {
       state.area = c.id;
       if (state.branch === 'theory') state.theory = { term: pickTerm(), idx: 0 };
       else state.term = pickTerm();
-      state.revealed = false;
       render(true);
     });
     box.append(b);
@@ -180,7 +177,6 @@ function buildAxes() {
     for (const x of ax.list) sel.append(new Option(ax.name(x), x.id));
     sel.addEventListener('change', () => {
       Object.assign(state.wf[ax.key], { id: sel.value, lock: true });
-      state.revealed = false;
       render(true);
     });
     row.innerHTML = `<span class="axis__label">${ax.label}</span>`;
@@ -195,13 +191,12 @@ function buildAxes() {
       row.append(b);
       return b;
     };
-    mk('shuffle', 'перемешать', ICONS.shuffle).addEventListener('click', () => {
+    mk('shuffle', UI.shuffle, ICONS.shuffle).addEventListener('click', () => {
       const a = state.wf[ax.key];
       a.id = rand(ax.list.filter((x) => x.id !== a.id)).id;
-      state.revealed = false;
       render(true);
     });
-    mk('lock', 'зафиксировать', ICONS.lock).addEventListener('click', () => {
+    mk('lock', UI.lock, ICONS.lock).addEventListener('click', () => {
       state.wf[ax.key].lock = !state.wf[ax.key].lock;
       renderAxes();
     });
@@ -230,59 +225,51 @@ function renderLinks(v) {
   const box = $('#links');
   box.innerHTML = '';
   if (state.branch === 'term') {
-    if (FEATURES.theories) box.append(linkBtn('вывести теорию', () => go('theory', () => { state.theory = { term: state.term, idx: 0 }; })));
+    if (FEATURES.theories) box.append(linkBtn(UI.deduce, () => go('theory', () => { state.theory = { term: state.term, idx: 0 }; })));
   } else if (state.branch === 'theory') {
-    box.append(linkBtn('к термину', () => go('term', () => { state.term = v.ref.id; })));
+    box.append(linkBtn(UI.toTerm, () => go('term', () => { state.term = v.ref.id; })));
   } else {
-    const n = templateCount(v.wf.sys);
-    if (n > 1) box.append(linkBtn('переформулировать', () => { state.wf.tpl = (state.wf.tpl + 1) % n; render(true); }));
+    const n = v.wf.sys.questions.length;
+    if (n > 1) box.append(linkBtn(UI.rephrase, () => { state.wf.tpl = (state.wf.tpl + 1) % n; render(true); }));
   }
 }
 
 const searchLinks = (queries) => queries.map((q) =>
-  `<a href="https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(plain(q))}" target="_blank" rel="noopener">${typo('википедия:')} ${q}</a>`).join('');
-
-// на телефоне справка — шторка снизу; закрытая остаётся в DOM, чтобы уехать вниз плавно
-const sheetMode = matchMedia('(max-width: 959px)');
+  `<a href="${UI.wiki}${encodeURIComponent(plain(q))}" target="_blank" rel="noopener">${typo(UI.wikiLabel)} ${q}</a>`).join('');
 
 function renderReveal(v) {
-  const box = $('#reveal');
-  const btn = $('#revealBtn');
-  box.classList.toggle('is-open', state.revealed);
-  box.inert = !state.revealed;
-  btn.setAttribute('aria-expanded', String(state.revealed));
-  btn.textContent = state.revealed ? 'спрятать' : 'раскрыть';
-  if (!state.revealed) return;
-  box.classList.toggle('reveal--term', !!v.ref); // на ПК название термина и так над текстом
+  $('#reveal').classList.toggle('reveal--term', !!v.ref); // название термина уже стоит заголовком
   if (v.ref) {
     $('#revealTitle').textContent = v.ref.title;
     $('#revealText').textContent = lc(v.ref.ref);
     $('#revealMore').innerHTML = searchLinks([v.ref.title]) +
-      `<a href="https://yandex.ru/search/?text=${encodeURIComponent(plain(v.ref.title))}" target="_blank" rel="noopener">${typo('искать в Яндексе')}</a>`;
+      `<a href="${UI.web}${encodeURIComponent(plain(v.ref.title))}" target="_blank" rel="noopener">${typo(UI.webLabel)}</a>`;
   } else {
-    $('#revealTitle').textContent = 'готового ответа нет';
-    $('#revealText').textContent = typo('это вопрос для размышления. Начни с того, как на самом деле устроена жизнь носителя, — и сравни с тем, как устроена человеческая система.');
-    $('#revealMore').innerHTML = searchLinks([v.wf.car.label, v.wf.sys.nom]);
+    $('#revealTitle').textContent = UI.noAnswer;
+    $('#revealText').textContent = typo(UI.noAnswerText);
+    $('#revealMore').innerHTML = searchLinks([v.wf.car.label, v.wf.sys.name]);
   }
 }
 
 // глубина входа в генератор: «назад» ведёт к прошлому термину, «Мысль» — сразу в каталог
 const depth = () => history.state?.depth || 0;
 
-function writeHash(push = false) {
-  let h;
-  if (state.branch === 'term') h = `t/${state.term}`;
-  else if (state.branch === 'theory') h = `th/${state.theory.term}/${state.theory.idx}`;
+function writeUrl(push = false) {
+  let url;
+  if (state.branch === 'term') url = termPath(state.term);
+  else if (state.branch === 'theory') url = `${HOME}#th/${state.theory.term}/${state.theory.idx}`;
   else {
     const { sys, car, tpl } = state.wf;
-    h = `w/${sys.id}/${car.id}/${tpl}`;
+    url = `${HOME}#w/${sys.id}/${car.id}/${tpl}`;
   }
-  if (push) history.pushState({ gen: true, depth: depth() + 1 }, '', `#${h}`);
-  else history.replaceState(history.state, '', `#${h}`);
+  if (push) history.pushState({ gen: true, depth: depth() + 1 }, '', url);
+  else history.replaceState(history.state, '', url);
+  $('#langLink').href = otherLang(url);
 }
 
-function readHash() {
+function readUrl() {
   const [kind, a, b, c, d] = location.hash.slice(1).split('/');
+  if (!kind && termById(pathId())) { state.branch = 'term'; state.term = pathId(); return true; }
   if (kind === 't' && termById(a)) { state.branch = 'term'; state.term = a; return true; }
   if (kind === 'th' && termById(a) && !FEATURES.theories) { state.branch = 'term'; state.term = a; return true; }
   if (kind === 'th' && termById(a)) { state.branch = 'theory'; state.theory = { term: a, idx: +b || 0 }; return true; }
@@ -303,25 +290,29 @@ function render(push = false) {
   for (const b of document.querySelectorAll('.seg__btn[data-branch]')) {
     const on = b.dataset.branch === state.branch;
     b.classList.toggle('is-on', on);
-    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('aria-pressed', String(on));
   }
   $('#areas').hidden = state.branch === 'whatif';
   $('#axes').hidden = state.branch !== 'whatif';
-  for (const c of document.querySelectorAll('.chip')) c.classList.toggle('is-on', (c.dataset.area || null) === state.area);
+  for (const c of document.querySelectorAll('.chip')) {
+    const on = (c.dataset.area || null) === state.area;
+    c.classList.toggle('is-on', on);
+    c.setAttribute('aria-pressed', String(on));
+  }
   if (state.branch === 'whatif') renderAxes();
 
   const v = currentView();
   state.view = v;
-  document.title = `${plain(v.ref ? v.ref.title : 'что если…')} — Мысль`;
+  document.title = `${plain(v.ref ? v.ref.title : UI.whatif)} - ${UI.name}`;
   $('#eyebrow').textContent = v.eyebrow;
   const h = $('#headline');
   h.textContent = v.headline;
   $('#termNum').textContent = state.branch === 'term' && v.ref ? String(TERMS.indexOf(v.ref) + 1).padStart(2, '0') : '';
-  canvas.setAttribute('aria-label', `визуализация: ${v.ref ? v.ref.title : v.headline}`);
+  canvas.setAttribute('aria-label', `${UI.visual}: ${v.ref ? v.ref.title : v.headline}`);
   setVisual(v.engine, v.params, v.seed);
   renderLinks(v);
   renderReveal(v);
-  writeHash(push);
+  writeUrl(push);
 }
 
 /* ——— экраны: каталог ⇄ генератор ——— */
@@ -342,7 +333,8 @@ function swap(update, from, to) {
     target = to?.() || null;
     if (target) target.style.viewTransitionName = 'vis';
   });
-  vt.finished.finally(() => { if (target) target.style.viewTransitionName = ''; });
+  vt.ready.catch(() => {}); // прерванный переход — не ошибка: просто начался следующий
+  vt.finished.catch(() => {}).finally(() => { if (target) target.style.viewTransitionName = ''; });
 }
 
 function enterGen(from = null) {
@@ -363,7 +355,7 @@ function enterCatalog() {
   swap(() => {
     genEl.hidden = true;
     catalog.show();
-    document.title = 'Мысль';
+    document.title = UI.title;
     state.screen = 'catalog';
     window.scrollTo(0, catalogScroll);
   }, state.screen === 'gen' ? stageEl : null, () => {
@@ -377,8 +369,7 @@ function enterCatalog() {
 }
 
 function route() {
-  if (readHash()) {
-    state.revealed = false;
+  if (readUrl()) {
     if (state.screen !== 'gen') enterGen();
     else render();
   } else if (state.screen !== 'catalog') enterCatalog();
@@ -391,13 +382,11 @@ function openGen(push) {
 function go(branch, mutate) {
   state.branch = branch;
   mutate?.();
-  state.revealed = false;
   render();
   window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
 }
 
 function next() {
-  state.revealed = false;
   if (state.branch === 'term') state.term = pickTerm();
   else if (state.branch === 'theory') {
     const id = pickTerm();
@@ -407,19 +396,13 @@ function next() {
 }
 
 function toCatalog() {
-  history.pushState(null, '', location.pathname);
+  history.pushState(null, '', HOME);
   route();
 }
 
 function back() {
   if (depth()) history.back();
   else toCatalog();
-}
-
-function setRevealed(on) {
-  if (state.revealed === on) return;
-  state.revealed = on;
-  renderReveal(state.view);
 }
 
 function toast(msg) {
@@ -438,16 +421,14 @@ const catalog = initCatalog({
   colors: COLORS,
   reducedMotion,
   onOpen({ id, mode, fromEl }) {
-    state.revealed = false;
     state.area = catalog.getArea(); // «ещё» остаётся в области, выбранной в каталоге
     if (mode === 'theory') { state.branch = 'theory'; state.theory = { term: id, idx: 0 }; }
     else { state.branch = 'term'; state.term = id; }
     state.view = { ref: termById(id), engine: termById(id).engine, seed: hashStr(id) };
-    openGen(mode === 'theory' ? `#th/${id}/0` : `#t/${id}`);
+    openGen(mode === 'theory' ? `${HOME}#th/${id}/0` : termPath(id));
     enterGen(fromEl);
   },
   onGo(branch) {
-    state.revealed = false;
     state.area = catalog.getArea();
     state.branch = branch;
     if (branch === 'term') state.term = pickTerm();
@@ -459,7 +440,6 @@ const catalog = initCatalog({
 });
 
 if (!FEATURES.theories) document.querySelectorAll('[data-go="theory"], [data-branch="theory"]').forEach((e) => e.remove());
-typoDom(document.body);
 buildAreas();
 buildAxes();
 state.term = pickTerm();
@@ -473,53 +453,25 @@ document.querySelectorAll('.seg__btn[data-branch]').forEach((b) => b.addEventLis
   });
 }));
 $('#nextBtn').addEventListener('click', next);
-$('#revealBtn').addEventListener('click', () => setRevealed(!state.revealed));
-$('#revealClose').addEventListener('click', () => setRevealed(false));
 $('#backBtn').addEventListener('click', back);
-// шторка: тап мимо неё или смахивание вниз закрывает
-document.addEventListener('click', (e) => {
-  if (state.revealed && sheetMode.matches && !e.target.closest('#reveal, #revealBtn')) setRevealed(false);
-});
-{
-  const sheet = $('#reveal');
-  let y0 = null, dy = 0;
-  sheet.addEventListener('touchstart', (e) => {
-    y0 = sheetMode.matches && sheet.scrollTop <= 0 ? e.touches[0].clientY : null;
-    dy = 0;
-  }, { passive: true });
-  sheet.addEventListener('touchmove', (e) => {
-    if (y0 == null) return;
-    dy = Math.max(0, e.touches[0].clientY - y0);
-    sheet.style.transition = 'none';
-    sheet.style.transform = `translateY(${dy}px)`;
-  }, { passive: true });
-  sheet.addEventListener('touchend', () => {
-    if (y0 == null) return;
-    sheet.style.transition = sheet.style.transform = '';
-    if (dy > 80) setRevealed(false);
-    y0 = null;
-  });
-}
 $('#cardBtn').addEventListener('click', async () => {
   const btn = $('#cardBtn');
   btn.disabled = true;
   try {
     const v = state.view;
-    const res = await exportCard({ title: v.card, area: v.cardArea, visual: state.visual, colors: COLORS });
-    if (res === 'downloaded') toast('карточка сохранена');
+    const res = await exportCard({ title: v.card, area: v.cardArea, visual: state.visual, colors: COLORS, name: UI.cardFile });
+    if (res === 'downloaded') toast(UI.cardSaved);
   } catch (e) {
     console.error(e);
-    toast('не получилось сохранить карточку');
+    toast(UI.cardFailed);
   } finally {
     btn.disabled = false;
   }
 });
 document.addEventListener('keydown', (e) => {
   if (state.screen !== 'gen' || e.metaKey || e.ctrlKey) return;
-  if (e.key === 'Escape') { setRevealed(false); return; }
   if (e.target !== document.body) return;
   if (e.code === 'Space') { e.preventDefault(); next(); }
-  if (e.key === 'r' || e.key === 'к') setRevealed(!state.revealed);
 });
 window.addEventListener('popstate', route);
 $('#homeLink').addEventListener('click', (e) => {

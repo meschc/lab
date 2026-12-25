@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru" data-v="0a56bf18">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Кривая Мура - Мысль</title>
+<meta name="description" content="Замкнутый вариант кривой Гилберта: четыре её копии, расставленные по кругу, так что конец линии оказывается в соседней клетке с началом и петля замыкается.">
+<link rel="canonical" href="https://create.kirmesch.ru/mind/moore/">
+<link rel="alternate" hreflang="ru" href="https://create.kirmesch.ru/mind/moore/">
+<link rel="alternate" hreflang="en" href="https://create.kirmesch.ru/mind/en/moore/">
+<link rel="alternate" hreflang="x-default" href="https://create.kirmesch.ru/mind/en/moore/">
+<link rel="icon" href="/mind/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/mind/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Мысль">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Кривая Мура">
+<meta property="og:description" content="Замкнутый вариант кривой Гилберта: четыре её копии, расставленные по кругу, так что конец линии оказывается в соседней клетке с началом и петля замыкается.">
+<meta property="og:url" content="https://create.kirmesch.ru/mind/moore/">
+<meta property="og:image" content="https://create.kirmesch.ru/mind/og/moore.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="визуализация: Кривая Мура">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://create.kirmesch.ru/mind/moore/","url":"https://create.kirmesch.ru/mind/moore/","name":"Кривая Мура - Мысль","description":"Замкнутый вариант кривой Гилберта: четыре её копии, расставленные по кругу, так что конец линии оказывается в соседней клетке с началом и петля замыкается.","inLanguage":"ru","author":{"@type":"Person","@id":"https://kirmesch.ru/#person","name":"Кирилл Мещеряков","alternateName":"Kirill Meshcheriakov","url":"https://kirmesch.ru/"},"primaryImageOfPage":"https://create.kirmesch.ru/mind/og/moore.png","mainEntity":{"@id":"https://create.kirmesch.ru/mind/moore/#term"}},{"@type":"DefinedTerm","@id":"https://create.kirmesch.ru/mind/moore/#term","name":"Кривая Мура","description":"Замкнутый вариант кривой Гилберта: четыре её копии, расставленные по кругу, так что конец линии оказывается в соседней клетке с началом и петля замыкается. Описана американским математиком Элиакимом Муром в 1900 году. Как и кривая Гилберта, сохраняет соседство точек при укладке плоскости в линию, но её обход можно начинать с любого места.","url":"https://create.kirmesch.ru/mind/moore/","image":"https://create.kirmesch.ru/mind/og/moore.png","inDefinedTermSet":{"@type":"DefinedTermSet","@id":"https://create.kirmesch.ru/mind/#set","name":"Мысль","url":"https://create.kirmesch.ru/mind/","inLanguage":"ru"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Мысль","item":"https://create.kirmesch.ru/mind/"},{"@type":"ListItem","position":2,"name":"Кривая Мура","item":"https://create.kirmesch.ru/mind/moore/"}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"/mind/js/app.js":"/mind/js/app.js?v=0a56bf18","/mind/js/card.js":"/mind/js/card.js?v=0a56bf18","/mind/js/catalog.js":"/mind/js/catalog.js?v=0a56bf18","/mind/js/config.js":"/mind/js/config.js?v=0a56bf18","/mind/js/core/draw.js":"/mind/js/core/draw.js?v=0a56bf18","/mind/js/core/rng.js":"/mind/js/core/rng.js?v=0a56bf18","/mind/js/core/terms.js":"/mind/js/core/terms.js?v=0a56bf18","/mind/js/core/typo.js":"/mind/js/core/typo.js?v=0a56bf18","/mind/js/core/whatif.js":"/mind/js/core/whatif.js?v=0a56bf18","/mind/js/engines/automata.js":"/mind/js/engines/automata.js?v=0a56bf18","/mind/js/engines/chaos.js":"/mind/js/engines/chaos.js?v=0a56bf18","/mind/js/engines/curves.js":"/mind/js/engines/curves.js?v=0a56bf18","/mind/js/engines/fractals.js":"/mind/js/engines/fractals.js?v=0a56bf18","/mind/js/engines/graphs.js":"/mind/js/engines/graphs.js?v=0a56bf18","/mind/js/engines/index.js":"/mind/js/engines/index.js?v=0a56bf18","/mind/js/engines/particles.js":"/mind/js/engines/particles.js?v=0a56bf18","/mind/js/engines/symbol.js":"/mind/js/engines/symbol.js?v=0a56bf18","/mind/js/engines/waves.js":"/mind/js/engines/waves.js?v=0a56bf18","/mind/js/i18n.js":"/mind/js/i18n.js?v=0a56bf18"}}</script>
+<link rel="preload" href="/mind/fonts/MinipaxLining-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/mind/fonts/MinipaxLining-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mind/style.css?v=0a56bf18">
+<link rel="preload" href="/mind/data/terms.json?v=0a56bf18" as="fetch" crossorigin>
+<link rel="preload" href="/mind/data/ru/terms.json?v=0a56bf18" as="fetch" crossorigin>
+<link rel="preload" href="/mind/data/ru/ui.json?v=0a56bf18" as="fetch" crossorigin>
+<link rel="preload" href="/mind/data/ru/whatif.json?v=0a56bf18" as="fetch" crossorigin>
+<link rel="modulepreload" href="/mind/js/app.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/card.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/catalog.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/config.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/core/draw.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/core/rng.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/core/terms.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/core/typo.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/core/whatif.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/automata.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/chaos.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/curves.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/fractals.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/graphs.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/index.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/particles.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/symbol.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/engines/waves.js?v=0a56bf18">
+<link rel="modulepreload" href="/mind/js/i18n.js?v=0a56bf18">
+</head>
+<body>
+<div class="catalog" id="catalog" hidden>
+  <header class="cat-head">
+    <div class="wordmark">
+      <button class="search-btn" id="searchBtn" aria-label="поиск" title="поиск" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.6 3.6"/></svg>
+      </button>
+      <p class="wordmark__name"><button class="wordmark__word" id="searchWord" title="поиск">Мысль</button></p>
+      <input class="search" id="search" type="search" placeholder="поиск" aria-label="поиск по терминам" autocomplete="off" spellcheck="false" hidden>
+    </div>
+    <p class="cat-lede">сто двадцать четыре понятия из математики, физики, биологии, информатики, теории игр, психологии и философии. Живые схемы и вопросы «что если».</p>
+    <div class="cat-bar cat-top">
+      <nav class="cat-go" aria-label="Генератор">
+        <button class="cat-go__btn" data-go="term">случайный термин</button>
+        <button class="cat-go__btn" data-go="theory">теория</button>
+        <button class="cat-go__btn" data-go="whatif">что если…</button>
+      </nav>
+      <a class="lang" href="/mind/en/" hreflang="en" lang="en" title="English version">EN</a>
+    </div>
+    <div class="cat-filters">
+      <div class="filter" id="filter" role="group" aria-label="Область"></div>
+      <div class="views" role="group" aria-label="Вид каталога">
+        <button class="seg__btn view-btn is-on" data-view="anim" aria-pressed="true" aria-label="анимации" title="анимации">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/></svg>
+        </button>
+        <button class="seg__btn view-btn" data-view="text" aria-pressed="false" aria-label="тексты" title="тексты">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="grid-wrap"><div class="grid" id="grid"></div><p class="grid-empty" id="gridEmpty" hidden>ничего не нашлось</p></main>
+  <footer class="foot">
+    <div class="foot__col foot__who">
+      <p>сделал <a href="https://kirmesch.ru" target="_blank" rel="noopener">Кирилл Мещеряков</a></p>
+    </div>
+    <div class="foot__col foot__links">
+      <p><a href="https://github.com/meschc/lab/tree/main/mind" target="_blank" rel="noopener">исходный код на GitHub</a></p>
+      <p>шрифты: <a href="https://velvetyne.fr/fonts/minipax/" target="_blank" rel="noopener">Minipax</a> (Velvetyne) и <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> (Vercel), лицензия SIL OFL</p>
+      <p>справки — по открытым источникам</p>
+    </div>
+    <div class="foot__col foot__ver">
+      <p>версия 1.1 · 24 декабря 2026</p>
+      <details class="foot__log">
+        <summary>что нового</summary>
+        <ul><li>английская версия</li><li>у каждого понятия своя страница</li><li>каталог из ста двадцати четырёх понятий с живыми схемами</li><li>справки с реальными применениями и ссылками на Википедию</li><li>поиск по названиям</li><li>«назад» к прошлому термину</li><li>вопросы «что если» и карточка 9:16 для рилсов</li></ul>
+      </details>
+    </div>
+  </footer>
+</div>
+
+<main class="app" id="gen">
+  <header class="top">
+    <a class="brand" href="/mind/" id="homeLink" title="К каталогу">Мысль</a>
+    <nav class="seg" aria-label="Ветка">
+      <button class="seg__btn is-on" data-branch="term" aria-pressed="true">термин</button>
+      <button class="seg__btn" data-branch="theory" aria-pressed="false">теория</button>
+      <button class="seg__btn" data-branch="whatif" aria-pressed="false">что если…</button>
+      <a class="lang" id="langLink" href="/mind/en/moore/" hreflang="en" lang="en" title="English version">EN</a>
+    </nav>
+  </header>
+
+  <section class="controls" id="controls">
+    <div class="chips" id="areas" role="group" aria-label="Область"></div>
+    <div class="axes" id="axes" hidden></div>
+  </section>
+
+  <section class="riddle" aria-live="polite">
+    <p class="eyebrow" id="eyebrow"></p>
+    <div class="riddle__row">
+      <span class="riddle__num" id="termNum" aria-hidden="true">16</span>
+      <h1 class="headline" id="headline">Кривая Мура</h1>
+      <button class="btn btn--icon" id="cardBtn" title="скачать карточку 9:16" aria-label="скачать карточку 9:16">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <div class="stage">
+    <canvas id="stage" aria-label="визуализация" role="img"></canvas>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn--ink" id="nextBtn">ещё</button>
+    <button class="btn" id="backBtn">назад</button>
+    <div class="links" id="links"></div>
+  </div>
+
+  <section class="reveal reveal--term" id="reveal" aria-labelledby="revealTitle">
+    <h2 class="reveal__title" id="revealTitle">Кривая Мура</h2>
+    <p class="reveal__text" id="revealText">замкнутый вариант кривой Гилберта: четыре её копии, расставленные по кругу, так что конец линии оказывается в соседней клетке с началом и петля замыкается. Описана американским математиком Элиакимом Муром в 1900 году. Как и кривая Гилберта, сохраняет соседство точек при укладке плоскости в линию, но её обход можно начинать с любого места.</p>
+    <p class="reveal__more" id="revealMore"></p>
+  </section>
+
+</main>
+<noscript><p style="padding:24px 20px">Схемы рисует JavaScript, включите его в браузере.</p></noscript>
+<script type="module">import('/mind/js/app.js').catch((e) => { console.error(e); document.documentElement.classList.remove('js'); });</script>
+</body>
+</html>
